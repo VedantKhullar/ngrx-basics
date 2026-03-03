@@ -3,12 +3,18 @@ import { decrement, increment, reset } from "./counter.action";
 
 
 
-export const initialState = 0;
+export interface CounterState {
+    count: number;
+}
+
+export const initialState: CounterState = {
+    count : 0
+}
 
 export const counterReducer = createReducer(
     initialState,
-    on(increment, (state) => state + 1),
-    on(decrement, (state) => state - 1),
+    on(increment, (state) => ({...state, count: state.count + 1})),
+    on(decrement, (state) => ({...state, count: state.count - 1})),
     on(reset, () => initialState)
 )
 

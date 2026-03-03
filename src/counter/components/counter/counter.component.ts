@@ -4,6 +4,7 @@ import { decrement, increment, reset } from '../../store/counter.action';
 import { Observable } from 'rxjs';
 import { countSelector } from '../../store/counter.selector';
 import { CommonModule } from '@angular/common';
+import { counterFeature } from '../../store/counter.feature';
 @Component({
   selector: 'app-counter',
   standalone: true,
@@ -16,7 +17,8 @@ export class CounterComponent {
   count$!: Observable<number>;
 
   constructor(private store: Store){
-    this.count$ = this.store.select(countSelector)
+    // this.count$ = this.store.select(countSelector)
+    this.count$ = this.store.select(counterFeature.selectCount)
   }
 
   increment(){
